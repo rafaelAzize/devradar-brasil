@@ -1,0 +1,32 @@
+name: 📡 Sugerir nova fonte de vagas
+description: Proponha uma API pública ou fonte autorizada para o radar
+labels: [fonte, enhancement]
+body:
+  - type: input
+    id: nome
+    attributes:
+      label: Nome da fonte
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Documentação da API / endpoint público
+    validations:
+      required: true
+  - type: textarea
+    id: termos
+    attributes:
+      label: Termos de uso
+      description: Link e resumo dos termos que autorizam o consumo automatizado (atribuição, limites de requisição etc.).
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmacoes
+    attributes:
+      label: Confirmações
+      options:
+        - label: A fonte oferece API pública ou autorização explícita (não é scraping de páginas)
+          required: true
+        - label: A fonte publica vagas de estágio, trainee ou júnior no Brasil
+          required: true

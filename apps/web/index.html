@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevRadar Brasil — Vagas de estágio, trainee e júnior em tecnologia</title>
+    <meta name="description" content="Plataforma open source que centraliza vagas de estágio, trainee e desenvolvedor júnior no Brasil. Encontre sua primeira oportunidade em tecnologia." />
+    <meta name="theme-color" content="#08090b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta property="og:title" content="DevRadar Brasil" />
+    <meta property="og:description" content="Vagas de estágio, trainee e júnior em tecnologia, em um só radar." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="mask-icon" href="/brand/mark.svg" color="#2f5bff" />
+    <script>
+      // Aplica o tema antes da renderização para evitar flash
+      (function () {
+        try {
+          var t = localStorage.getItem('devradar-theme');
+          if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

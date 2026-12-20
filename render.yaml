@@ -1,0 +1,34 @@
+# Blueprint do Render (https://render.com/docs/blueprint-spec)
+services:
+  - type: web
+    name: devradar-api
+    runtime: node
+    rootDir: .
+    buildCommand: npm ci && npm run build -w @devradar/api
+    startCommand: cd apps/api && npx prisma migrate deploy && node dist/server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 20
+      - key: DATABASE_URL
+        sync: false # connection string do Neon
+      - key: CORS_ORIGINS
+        sync: false # ex.: https://devradar.vercel.app
+      - key: WEB_URL
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: SYNC_ENABLED
+        value: 'true'
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: GITHUB_JOB_REPOS
+        value: frontendbr/vagas,backend-br/vagas,react-brasil/vagas,soujava/vagas-java,CocoaHeadsBrasil/vagas,dotnetdevbr/vagas,nodejsdevbr/vagas
+      - key: GREENHOUSE_BOARDS
+        value: quintoandar,stone,c6bank,inter,xpinc,btgpactual,wildlifestudios,gympass
+      - key: SMARTRECRUITERS_COMPANIES
+        value: BoschGroup,Experian

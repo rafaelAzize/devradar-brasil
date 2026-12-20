@@ -1,0 +1,250 @@
+// DevRadar Brasil — modelo de dados
+// Documentação: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  MODERATOR
+  ADMIN
+}
+
+enum Seniority {
+  INTERNSHIP
+  TRAINEE
+  JUNIOR
+  MID
+  SENIOR
+  UNKNOWN
+}
+
+enum WorkMode {
+  REMOTE
+  HYBRID
+  ONSITE
+  UNKNOWN
+}
+
+enum JobStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  EXPIRED
+  DUPLICATE
+}
+
+enum ApplicationStatus {
+  SAVED
+  APPLIED
+  INTERVIEW
+  OFFER
+  REJECTED
+  WITHDRAWN
+}
+
+enum SyncStatus {
+  RUNNING
+  SUCCESS
+  FAILED
+}
+
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  name          String
+  passwordHash  String
+  role          Role           @default(USER)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  favorites     Favorite[]
+  applications  Application[]
+  alerts        Alert[]
+  notifications Notification[]
+  submissions   Job[]          @relation("JobSubmitter")
+  reviews       Job[]          @relation("JobReviewer")
+  refreshTokens RefreshToken[]
+  jobReports    JobReport[]
+}
+
+model RefreshToken {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
+model Source {
+  id         String    @id @default(cuid())
+  key        String    @unique
+  name       String
+  kind       String
+  url        String
+  enabled    Boolean   @default(true)
+  lastSyncAt DateTime?
+  jobs       Job[]
+  syncRuns   SyncRun[]
+}
+
+model Job {
+  id            String    @id @default(cuid())
+  slug          String    @unique
+  title         String
+  company       String
+  description   String    @db.Text
+  location      String?
+  city          String?
+  state         String?
+  country       String    @default("BR")
+  workMode      WorkMode  @default(UNKNOWN)
+  seniority     Seniority @default(UNKNOWN)
+  noExperience  Boolean   @default(false)
+  technologies  String[]
+  salaryMin     Int?
+  salaryMax     Int?
+  applyUrl      String
+  sourceUrl     String?
+  externalId    String?
+  sourceId      String?
+  source        Source?   @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  publishedAt   DateTime
+  expiresAt     DateTime?
+  lastSeenAt    DateTime  @default(now())
+  /// Última verificação do link oficial de candidatura
+  linkCheckedAt DateTime?
+  /// Quantidade de reports de "vaga encerrada" feitos pela comunidade
+  reportCount   Int       @default(0)
+  /// Motivo do encerramento: STALE, SOURCE_CLOSED, MAX_AGE, LINK_CLOSED, EXPIRES_AT, COMMUNITY_REPORTS, MODERATOR
+  closedReason  String?
+  status        JobStatus @default(PENDING)
+  fingerprint   String
+  duplicateOfId String?
+  duplicateOf   Job?      @relation("JobDuplicates", fields: [duplicateOfId], references: [id], onDelete: SetNull)
+  duplicates    Job[]     @relation("JobDuplicates")
+  submittedById String?
+  submittedBy   User?     @relation("JobSubmitter", fields: [submittedById], references: [id], onDelete: SetNull)
+  reviewedById  String?
+  reviewedBy    User?     @relation("JobReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  reviewNote    String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  favorites     Favorite[]
+  applications  Application[]
+  notifications Notification[]
+  reports       JobReport[]
+
+  @@unique([sourceId, externalId])
+  @@index([status, publishedAt])
+  @@index([fingerprint])
+  @@index([technologies], type: Gin)
+}
+
+model Favorite {
+  userId    String
+  jobId     String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  job       Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, jobId])
+}
+
+model Application {
+  id        String            @id @default(cuid())
+  userId    String
+  jobId     String
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  job       Job               @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  status    ApplicationStatus @default(SAVED)
+  notes     String?
+  appliedAt DateTime?
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+
+  @@unique([userId, jobId])
+}
+
+model Alert {
+  id               String         @id @default(cuid())
+  userId           String
+  user             User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name             String
+  query            String?
+  technologies     String[]
+  seniorities      Seniority[]
+  workModes        WorkMode[]
+  location         String?
+  noExperienceOnly Boolean        @default(false)
+  active           Boolean        @default(true)
+  lastCheckedAt    DateTime       @default(now())
+  createdAt        DateTime       @default(now())
+  notifications    Notification[]
+
+  @@index([userId])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  alertId   String?
+  alert     Alert?    @relation(fields: [alertId], references: [id], onDelete: SetNull)
+  jobId     String
+  job       Job       @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@unique([userId, jobId])
+  @@index([userId, readAt])
+}
+
+model SyncRun {
+  id         String     @id @default(cuid())
+  sourceId   String
+  source     Source     @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  status     SyncStatus @default(RUNNING)
+  startedAt  DateTime   @default(now())
+  finishedAt DateTime?
+  fetched    Int        @default(0)
+  created    Int        @default(0)
+  updated    Int        @default(0)
+  skipped    Int        @default(0)
+  error      String?
+
+  @@index([sourceId, startedAt])
+}
+
+enum ReportReason {
+  CLOSED
+  BROKEN_LINK
+  SCAM
+  NOT_JUNIOR
+  OTHER
+}
+
+/// Report da comunidade sobre uma vaga (encerrada, link quebrado, suspeita…)
+model JobReport {
+  id        String       @id @default(cuid())
+  jobId     String
+  job       Job          @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reason    ReportReason
+  note      String?
+  createdAt DateTime     @default(now())
+
+  @@unique([jobId, userId])
+  @@index([jobId])
+}

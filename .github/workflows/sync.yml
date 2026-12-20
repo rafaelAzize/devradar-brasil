@@ -1,0 +1,32 @@
+# Alternativa ao agendador interno: sincroniza as fontes a partir do GitHub Actions.
+# Útil quando a API roda em plano gratuito que hiberna. Configure o segredo DATABASE_URL.
+name: Sincronizar vagas
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  sync:
+    if: ${{ vars.ENABLE_ACTIONS_SYNC == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NODE_ENV: production
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      JWT_ACCESS_SECRET: ${{ secrets.JWT_ACCESS_SECRET }}
+      JWT_REFRESH_SECRET: ${{ secrets.JWT_REFRESH_SECRET }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_JOB_REPOS: ${{ vars.GITHUB_JOB_REPOS }}
+      GREENHOUSE_BOARDS: ${{ vars.GREENHOUSE_BOARDS }}
+      LEVER_COMPANIES: ${{ vars.LEVER_COMPANIES }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w @devradar/api
+      - run: npm run sync:prod -w @devradar/api

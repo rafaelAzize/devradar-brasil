@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 255 255 255;
+    --bg-subtle: 246 247 249;
+    --fg: 8 9 11;
+    --fg-muted: 100 108 125;
+    --border: 229 231 236;
+    --ring: 47 91 255;
+    color-scheme: light;
+  }
+  .dark {
+    --bg: 8 9 11;
+    --bg-subtle: 14 15 19;
+    --fg: 244 245 247;
+    --fg-muted: 138 146 163;
+    --border: 33 36 45;
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-[rgb(var(--bg))] font-sans text-[rgb(var(--fg))] transition-colors duration-300;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+  ::selection {
+    @apply bg-volt-500/25;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-volt-500 ring-offset-2 ring-offset-[rgb(var(--bg))];
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .surface {
+    @apply rounded-2xl border border-[rgb(var(--border))] bg-[rgb(var(--bg))];
+  }
+  .muted {
+    @apply text-[rgb(var(--fg-muted))];
+  }
+  .hairline {
+    @apply border-[rgb(var(--border))];
+  }
+  .eyebrow {
+    @apply font-display text-xs font-medium uppercase tracking-[0.14em] text-volt-500;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgb(var(--border) / 0.6) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--border) / 0.6) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 30%, transparent 75%);
+  }
+}

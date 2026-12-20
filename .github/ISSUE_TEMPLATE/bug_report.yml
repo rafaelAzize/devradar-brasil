@@ -1,0 +1,34 @@
+name: 🐞 Reportar bug
+description: Algo não está funcionando como deveria
+labels: [bug, triagem]
+body:
+  - type: textarea
+    id: descricao
+    attributes:
+      label: O que aconteceu?
+      description: Descreva o problema de forma clara.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+      placeholder: |
+        1. Acesse '...'
+        2. Clique em '...'
+        3. Veja o erro
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Comportamento esperado
+  - type: input
+    id: ambiente
+    attributes:
+      label: Navegador / sistema operacional
+      placeholder: Chrome 131 · Windows 11
+  - type: textarea
+    id: extra
+    attributes:
+      label: Capturas de tela ou logs

@@ -2,7 +2,7 @@ import { Github, Heart } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Logo } from '@/components/ui/Logo';
 
-const REPO = 'https://github.com/devradar-brasil/devradar';
+const REPO = 'https://github.com/rafaelAzize/devradar-brasil';
 
 export function Footer() {
   return (

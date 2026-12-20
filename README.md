@@ -12,7 +12,7 @@
 Vagas de **estágio, trainee e júnior** em tecnologia, coletadas de fontes públicas e autorizadas,<br/>
 classificadas automaticamente e reunidas em um só lugar. Open source, feito pela comunidade brasileira.
 
-[![CI](https://github.com/devradar-brasil/devradar/actions/workflows/ci.yml/badge.svg)](https://github.com/devradar-brasil/devradar/actions/workflows/ci.yml)
+[![CI](https://github.com/rafaelAzize/devradar-brasil/actions/workflows/ci.yml/badge.svg)](https://github.com/rafaelAzize/devradar-brasil/actions/workflows/ci.yml)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-2f5bff.svg)](LICENSE)
 [![PRs bem-vindos](https://img.shields.io/badge/PRs-bem--vindos-8b6cff.svg)](CONTRIBUTING.md)
 ![TypeScript](https://img.shields.io/badge/TypeScript-estrito-2f5bff?logo=typescript&logoColor=white)
@@ -158,8 +158,8 @@ Detalhes em [docs/ARQUITETURA.md](docs/ARQUITETURA.md).
 **Pré-requisito:** Node.js 20+. Não precisa instalar PostgreSQL: o projeto traz um banco de desenvolvimento embutido.
 
 ```bash
-git clone https://github.com/devradar-brasil/devradar.git
-cd devradar
+git clone https://github.com/rafaelAzize/devradar-brasil.git
+cd devradar-brasil
 npm install
 
 cp apps/api/.env.example apps/api/.env   # gere segredos JWT e defina a senha do admin
@@ -214,7 +214,7 @@ Passo a passo em [docs/DEPLOY.md](docs/DEPLOY.md).
 
 Toda ajuda é bem-vinda, de correção de texto a um conector novo. Boas portas de entrada:
 
-- **Sugerir uma empresa ou repositório de vagas** com o template [Nova fonte](https://github.com/devradar-brasil/devradar/issues/new?template=new_source.yml)
+- **Sugerir uma empresa ou repositório de vagas** com o template [Nova fonte](https://github.com/rafaelAzize/devradar-brasil/issues/new?template=new_source.yml)
 - **Melhorar a classificação** de senioridade e tecnologias em `apps/api/src/sources`
 - **Resolver uma issue** marcada como `good first issue`
 

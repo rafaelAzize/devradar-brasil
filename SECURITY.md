@@ -8,7 +8,7 @@ Apenas a versão mais recente da branch `main` recebe correções de segurança.
 
 **Não abra issues públicas para vulnerabilidades.**
 
-Use o recurso [Private vulnerability reporting](https://github.com/devradar-brasil/devradar/security/advisories/new) do GitHub e inclua:
+Use o recurso [Private vulnerability reporting](https://github.com/rafaelAzize/devradar-brasil/security/advisories/new) do GitHub e inclua:
 
 - Descrição da vulnerabilidade e impacto potencial
 - Passos para reproduzir (prova de conceito, se possível)

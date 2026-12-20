@@ -9,8 +9,8 @@
 ## 1. Clonar e instalar
 
 ```bash
-git clone https://github.com/devradar-brasil/devradar.git
-cd devradar
+git clone https://github.com/rafaelAzize/devradar-brasil.git
+cd devradar-brasil
 npm install
 ```
 

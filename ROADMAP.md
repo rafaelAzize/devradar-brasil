@@ -1,6 +1,6 @@
 # Roadmap público
 
-Este roadmap é vivo e guiado pela comunidade. Sugestões são bem-vindas via [issues](https://github.com/devradar-brasil/devradar/issues).
+Este roadmap é vivo e guiado pela comunidade. Sugestões são bem-vindas via [issues](https://github.com/rafaelAzize/devradar-brasil/issues).
 
 ## ✅ v0.1 — MVP (atual)
 

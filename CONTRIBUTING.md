@@ -4,7 +4,7 @@ Obrigado por querer ajudar! Este projeto existe para facilitar a vida de quem es
 
 ## Formas de contribuir
 
-- 🐞 Reportar bugs e sugerir melhorias pelas [issues](https://github.com/devradar-brasil/devradar/issues)
+- 🐞 Reportar bugs e sugerir melhorias pelas [issues](https://github.com/rafaelAzize/devradar-brasil/issues)
 - 📡 Propor ou implementar **novos conectores** de fontes de vagas
 - ♿ Melhorar acessibilidade, desempenho e textos
 - 🧪 Escrever testes

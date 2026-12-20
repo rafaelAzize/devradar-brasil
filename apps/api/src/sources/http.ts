@@ -1,4 +1,4 @@
-const USER_AGENT = 'DevRadarBrasil/0.1 (+https://github.com/devradar-brasil/devradar)';
+const USER_AGENT = 'DevRadarBrasil/0.1 (+https://github.com/rafaelAzize/devradar-brasil)';
 
 /** fetch com timeout, User-Agent identificável e retry exponencial simples. */
 export async function fetchJson<T>(

@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: 🔒 Vulnerabilidade de segurança
-    url: https://github.com/devradar-brasil/devradar/security/advisories/new
+    url: https://github.com/rafaelAzize/devradar-brasil/security/advisories/new
     about: Não abra issues públicas para falhas de segurança. Veja SECURITY.md.

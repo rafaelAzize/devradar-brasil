@@ -53,7 +53,7 @@ export async function checkApplyLink(url: string, fetchImpl: typeof fetch = fetc
     const res = await fetchImpl(url, {
       redirect: 'follow',
       headers: {
-        'User-Agent': 'DevRadarBrasil/0.1 (+https://github.com/devradar-brasil/devradar; verificador de vagas)',
+        'User-Agent': 'DevRadarBrasil/0.1 (+https://github.com/rafaelAzize/devradar-brasil; verificador de vagas)',
         Accept: 'text/html,application/xhtml+xml',
       },
       signal: AbortSignal.timeout(15_000),

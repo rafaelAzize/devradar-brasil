@@ -50,7 +50,7 @@ export function AboutPage() {
           <h2 className="font-semibold">Quer contribuir?</h2>
           <p className="muted text-sm">Novos conectores, melhorias de acessibilidade, traduções — toda ajuda é bem-vinda.</p>
         </div>
-        <a href="https://github.com/devradar-brasil/devradar" target="_blank" rel="noreferrer" className={buttonClass('secondary')}>
+        <a href="https://github.com/rafaelAzize/devradar-brasil" target="_blank" rel="noreferrer" className={buttonClass('secondary')}>
           <Github className="h-4 w-4" /> Ver no GitHub
         </a>
       </div>
